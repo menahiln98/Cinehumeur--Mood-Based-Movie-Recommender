@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinéhumeur — Films for the Way You Feel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+
+  :root {
+    --cream: #faf6f1;
+    --parchment: #f3ede3;
+    --parchment-dark: #ede5d8;
+    --rose-dust: #d4a5a5;
+    --rose-light: #e8c8c8;
+    --rose-pale: #f5e8e8;
+    --rose-muted: #c8a0a0;
+    --lavender: #c4b5d4;
+    --lavender-light: #ddd4ed;
+    --lavender-pale: #f0ebf8;
+    --sage: #a8b8a8;
+    --sage-light: #c8d8c4;
+    --mauve: #9b7fa0;
+    --plum: #6b4c72;
+    --umber: #7a5c4a;
+    --warm-gray: #8c8080;
+    --ink: #3a2e2e;
+    --ink-light: #5a4e4e;
+    --border: #e8e0d8;
+    --border-dark: #d8cec4;
+  }
+
+  body {
+    font-family: 'Lato', system-ui, sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ────────────────────────────────── */
+  nav {
+    background: linear-gradient(135deg, #f0e8f8 0%, #ede5f5 30%, #e8eef0 70%, #e8f0e8 100%);
+    padding: 0 2.5rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .nav-brand p {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: var(--warm-gray);
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav-tab {
+    font-size: 0.9rem;
+    color: var(--warm-gray);
+    cursor: pointer;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+  .nav-tab:hover { color: var(--plum); }
+  .nav-tab.active {
+    color: var(--plum);
+    border-bottom-color: var(--plum);
+    font-weight: 700;
+  }
+  .nav-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--border-dark);
+    cursor: pointer;
+    background: var(--parchment-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--warm-gray);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .nav-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── TABS CONTENT ───────────────────────── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── DISCOVER PAGE ──────────────────────── */
+  .discover-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2.5rem 4rem;
+  }
+
+  /* Mood section */
+  .section-label {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .section-sub {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    margin-bottom: 1.5rem;
+  }
+
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+  .mood-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.1s;
+    user-select: none;
+  }
+  .mood-card:hover { border-color: var(--rose-dust); transform: translateY(-1px); }
+  .mood-card.selected {
+    background: #f9ede8;
+    border-color: #d4a080;
+    border-width: 2px;
+  }
+  .mood-card.selected .mood-label { font-weight: 700; }
+  .mood-emoji { font-size: 2rem; line-height: 1; }
+  .mood-label { font-size: 0.82rem; color: var(--ink-light); }
+  .mood-card.selected .mood-label { color: var(--ink); }
+
+  /* Social context */
+  .social-grid {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .context-btn {
+    background: white;
+    border: 1.5px solid var(--border-dark);
+    border-radius: 9999px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: 'Lato', sans-serif;
+    white-space: nowrap;
+  }
+  .context-btn:hover { border-color: var(--lavender); }
+  .context-btn.selected {
+    background: var(--lavender-pale);
+    border-color: var(--lavender);
+    color: var(--plum);
+  }
+  .context-emoji { font-size: 1.1rem; }
+
+  /* ── EMPTY STATE ────────────────────────── */
+  .results-area {
+    min-height: 280px;
+  }
+  .empty-state {
+    background: linear-gradient(135deg, #f5eff8 0%, #ede8f5 50%, #ede8ee 100%);
+    border-radius: 18px;
+    padding: 4rem 2rem;
+    text-align: center;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .empty-icon { font-size: 2.5rem; }
+  .empty-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .empty-body {
+    font-size: 0.88rem;
+    color: var(--warm-gray);
+    max-width: 340px;
+    line-height: 1.7;
+  }
+
+  /* ── RESULTS ────────────────────────────── */
+  .results-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .results-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .mood-badge {
+    background: #f9ede8;
+    border: 1px solid #e0c0b0;
+    border-radius: 9999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--umber);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* ── MOVIE CARD ─────────────────────────── */
+  .movie-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s;
+  }
+  .movie-card:hover { transform: translateY(-3px); border-color: var(--border-dark); }
+  .movie-poster {
+    position: relative;
+    height: 220px;
+    background: var(--parchment-dark);
+    overflow: hidden;
+  }
+  .movie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .poster-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+    color: var(--warm-gray);
+  }
+  .top-pick-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(30, 22, 22, 0.75);
+    color: white;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .wish-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    background: white;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
+  }
+  .wish-btn:hover { transform: scale(1.1); }
+  .wish-btn.active { color: #c44; }
+
+  .movie-info {
+    padding: 0.9rem 1rem;
+  }
+  .movie-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+  .movie-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .movie-rating {
+    background: #fdf0e0;
+    border: 1px solid #e8cfa0;
+    border-radius: 8px;
+    padding: 0.18rem 0.55rem;
+    font-size: 0.78rem;
+    color: #7a5a20;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex-shrink: 0;
+  }
+  .movie-meta {
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    font-style: italic;
+    margin-bottom: 0.6rem;
+  }
+  .movie-genre-tag {
+    display: inline-block;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 0.18rem 0.65rem;
+    font-size: 0.72rem;
+    color: var(--umber);
+  }
+
+  /* ── FRIENDS TAB ────────────────────────── */
+  .friends-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2.5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .friends-section-label {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  .friend-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .friend-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .friend-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: var(--parchment-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--warm-gray);
+  }
+  .friend-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .friend-text { flex: 1; }
+  .friend-action {
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .friend-name { font-weight: 700; }
+  .friend-movie { font-style: italic; }
+  .friend-mood-time {
+    font-size: 0.76rem;
+    color: var(--warm-gray);
+    margin-top: 0.2rem;
+  }
+  .watch-too-btn {
+    background: var(--lavender-pale);
+    border: 1px solid var(--lavender);
+    border-radius: 9999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--plum);
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    white-space: nowrap;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .watch-too-btn:hover { background: var(--lavender-light); }
+
+  /* ── MOOD MAP ───────────────────────────── */
+  .sidebar-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .sidebar-card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .sidebar-card-sub {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--warm-gray);
+    margin-bottom: 1.25rem;
+  }
+
+  .mood-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .mood-bar-label {
+    font-size: 0.83rem;
+    color: var(--ink-light);
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .mood-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--parchment-dark);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  .mood-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+  }
+  .mood-bar-pct {
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+    width: 32px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* Group night suggestion */
+  .group-night-card {
+    background: linear-gradient(135deg, #f5eff8 0%, #ede8f5 100%);
+    border: 1px solid var(--lavender);
+    border-radius: 16px;
+    padding: 1.25rem 1.4rem;
+  }
+  .group-night-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .group-night-sub {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--warm-gray);
+    margin-bottom: 1rem;
+  }
+  .group-night-movie {
+    background: white;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .group-movie-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--plum);
+    margin-bottom: 0.25rem;
+  }
+  .group-movie-meta {
+    font-size: 0.78rem;
+    color: var(--warm-gray);
+  }
+
+  /* ── HELP BTN ───────────────────────────── */
+  .help-btn {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: white;
+    border: 1.5px solid var(--border-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--warm-gray);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 200;
+    transition: box-shadow 0.2s;
+  }
+  .help-btn:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+
+  /* ── COLORS FOR MOOD BARS ───────────────── */
+  .bar-joyful    { background: #e8a87c; }
+  .bar-melancholy { background: #b0a4cc; }
+  .bar-romantic  { background: #d87878; }
+  .bar-whimsical { background: #88b87c; }
+  .bar-reflective { background: #88aac0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <h1>Cinéhumeur</h1>
+    <p>Films for the Way You Feel</p>
+  </div>
+  <div class="nav-right">
+    <a class="nav-tab active" onclick="switchTab('discover', this)">Discover</a>
+    <a class="nav-tab" onclick="switchTab('friends', this)">Friends</a>
+    <div class="nav-avatar">AV</div>
+  </div>
+</nav>
+
+<!-- DISCOVER TAB -->
+<div id="tab-discover" class="tab-panel active">
+  <div class="discover-page">
+
+    <!-- Mood -->
+    <h2 class="section-label">How are you feeling?</h2>
+    <p class="section-sub">Your mood shapes everything — pick the one that fits right now.</p>
+
+    <div class="mood-grid">
+      <div class="mood-card" onclick="selectMood('joyful', this)">
+        <span class="mood-emoji">🌟</span>
+        <span class="mood-label">Joyful</span>
+      </div>
+      <div class="mood-card" onclick="selectMood('melancholy', this)">
+        <span class="mood-emoji">🌧️</span>
+        <span class="mood-label">Melancholy</span>
+      </div>
+      <div class="mood-card" onclick="selectMood('romantic', this)">
+        <span class="mood-emoji">🌹</span>
+        <span class="mood-label">Romantic</span>
+      </div>
+      <div class="mood-card" onclick="selectMood('tense', this)">
+        <span class="mood-emoji">⚡</span>
+        <span class="mood-label">Tense</span>
+      </div>
+      <div class="mood-card" onclick="selectMood('whimsical', this)">
+        <span class="mood-emoji">✨</span>
+        <span class="mood-label">Whimsical</span>
+      </div>
+      <div class="mood-card" onclick="selectMood('reflective', this)">
+        <span class="mood-emoji">🌙</span>
+        <span class="mood-label">Reflective</span>
+      </div>
+    </div>
+
+    <!-- Social context -->
+    <h2 class="section-label">Who are you watching with?</h2>
+    <p class="section-sub">The right film depends on the company you keep.</p>
+
+    <div class="social-grid">
+      <button class="context-btn" onclick="selectContext('alone', this)">
+        <span class="context-emoji">🚗</span> Solo night in
+      </button>
+      <button class="context-btn" onclick="selectContext('date', this)">
+        <span class="context-emoji">🕯️</span> Date night
+      </button>
+      <button class="context-btn" onclick="selectContext('friends', this)">
+        <span class="context-emoji">🥂</span> With friends
+      </button>
+      <button class="context-btn" onclick="selectContext('family', this)">
+        <span class="context-emoji">🏠</span> Family evening
+      </button>
+    </div>
+
+    <!-- Results area -->
+    <div class="results-area" id="results-area">
+      <!-- Empty state shown initially -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">🎬</div>
+        <h3 class="empty-title">Your perfect film awaits</h3>
+        <p class="empty-body">Select a mood above, then choose your viewing company and we'll find the film that belongs in this exact moment.</p>
+      </div>
+
+      <!-- Results (hidden initially) -->
+      <div id="movie-results" style="display:none;">
+        <div class="results-header">
+          <h3 class="results-title">Curated for you</h3>
+          <span class="mood-badge" id="mood-badge-label">🌟 Joyful</span>
+        </div>
+        <div class="movie-grid" id="movie-grid"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FRIENDS TAB -->
+<div id="tab-friends" class="tab-panel">
+  <div class="friends-page">
+    <!-- Left: Feed -->
+    <div>
+      <h2 class="friends-section-label">What your friends are watching</h2>
+      <div class="friend-feed">
+        <div class="friend-item">
+          <div class="friend-avatar" style="background:#e8d0c8;">CM</div>
+          <div class="friend-text">
+            <div class="friend-action">
+              <span class="friend-name">Clara M.</span> loved <span class="friend-movie">Amélie</span>
+            </div>
+            <div class="friend-mood-time">Mood: Joyful · 2h ago</div>
+          </div>
+          <button class="watch-too-btn">Watch too</button>
+        </div>
+        <div class="friend-item">
+          <div class="friend-avatar" style="background:#d0d8e0;">TR</div>
+          <div class="friend-text">
+            <div class="friend-action">
+              <span class="friend-name">Thomas R.</span> watched <span class="friend-movie">Parasite</span>
+            </div>
+            <div class="friend-mood-time">Mood: Tense · 5h ago</div>
+          </div>
+          <button class="watch-too-btn">Watch too</button>
+        </div>
+        <div class="friend-item">
+          <div class="friend-avatar" style="background:#dcd0d8;">NO</div>
+          <div class="friend-text">
+            <div class="friend-action">
+              <span class="friend-name">Niamh O.</span> saved <span class="friend-movie">Pride &amp; Prejudice</span>
+            </div>
+            <div class="friend-mood-time">Mood: Romantic · yesterday</div>
+          </div>
+          <button class="watch-too-btn">Watch too</button>
+        </div>
+        <div class="friend-item">
+          <div class="friend-avatar" style="background:#c8cce0;">LK</div>
+          <div class="friend-text">
+            <div class="friend-action">
+              <span class="friend-name">Lena K.</span> reviewed <span class="friend-movie">Spirited Away</span>
+            </div>
+            <div class="friend-mood-time">Mood: Whimsical · yesterday</div>
+          </div>
+          <button class="watch-too-btn">Watch too</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Mood map + Group suggestion -->
+    <div>
+      <h2 class="friends-section-label">Mood map</h2>
+
+      <div class="sidebar-card">
+        <p class="sidebar-card-sub">Your circle's collective mood this week</p>
+        <div class="mood-bar-row">
+          <span class="mood-bar-label">Joyful</span>
+          <div class="mood-bar-track"><div class="mood-bar-fill bar-joyful" style="width:38%;"></div></div>
+          <span class="mood-bar-pct">38%</span>
+        </div>
+        <div class="mood-bar-row">
+          <span class="mood-bar-label">Melancholy</span>
+          <div class="mood-bar-track"><div class="mood-bar-fill bar-melancholy" style="width:22%;"></div></div>
+          <span class="mood-bar-pct">22%</span>
+        </div>
+        <div class="mood-bar-row">
+          <span class="mood-bar-label">Romantic</span>
+          <div class="mood-bar-track"><div class="mood-bar-fill bar-romantic" style="width:20%;"></div></div>
+          <span class="mood-bar-pct">20%</span>
+        </div>
+        <div class="mood-bar-row">
+          <span class="mood-bar-label">Whimsical</span>
+          <div class="mood-bar-track"><div class="mood-bar-fill bar-whimsical" style="width:12%;"></div></div>
+          <span class="mood-bar-pct">12%</span>
+        </div>
+        <div class="mood-bar-row">
+          <span class="mood-bar-label">Reflective</span>
+          <div class="mood-bar-track"><div class="mood-bar-fill bar-reflective" style="width:8%;"></div></div>
+          <span class="mood-bar-pct">8%</span>
+        </div>
+      </div>
+
+      <div class="group-night-card">
+        <h3 class="group-night-title">Group night suggestion</h3>
+        <p class="group-night-sub">Based on everyone's mood tonight</p>
+        <div class="group-night-movie">
+          <div class="group-movie-title">Amélie</div>
+          <div class="group-movie-meta">Jean-Pierre Jeunet, 2001 · Suits 4 of 5 friends</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Help -->
+<div class="help-btn" title="Help">?</div>
+
+<script>
+const MOVIES = {
+  joyful: [
+    { title: "Amélie", director: "Jean-Pierre Jeunet", year: 2001, genre: "Romantic Comedy", rating: 8.3, topPick: true, color: "#2a1a12" },
+    { title: "Singin' in the Rain", director: "Stanley Donen", year: 1952, genre: "Musical", rating: 8.3, topPick: false, color: "#12181a" },
+    { title: "The Grand Budapest Hotel", director: "Wes Anderson", year: 2014, genre: "Comedy", rating: 8.1, topPick: false, color: "#1a1218" },
+  ],
+  melancholy: [
+    { title: "Eternal Sunshine of the Spotless Mind", director: "Michel Gondry", year: 2004, genre: "Drama", rating: 8.3, topPick: true, color: "#0e1520" },
+    { title: "Manchester by the Sea", director: "Kenneth Lonergan", year: 2016, genre: "Drama", rating: 7.8, topPick: false, color: "#181410" },
+    { title: "Blue Is the Warmest Colour", director: "Abdellatif Kechiche", year: 2013, genre: "Romance Drama", rating: 7.7, topPick: false, color: "#101420" },
+  ],
+  romantic: [
+    { title: "Before Sunrise", director: "Richard Linklater", year: 1995, genre: "Romance", rating: 8.1, topPick: true, color: "#1a1510" },
+    { title: "Pride & Prejudice", director: "Joe Wright", year: 2005, genre: "Romance Drama", rating: 7.8, topPick: false, color: "#151810" },
+    { title: "Casablanca", director: "Michael Curtiz", year: 1942, genre: "Romance", rating: 8.5, topPick: false, color: "#101010" },
+  ],
+  tense: [
+    { title: "Parasite", director: "Bong Joon-ho", year: 2019, genre: "Thriller", rating: 8.5, topPick: true, color: "#0f0f0f" },
+    { title: "No Country for Old Men", director: "Coen Brothers", year: 2007, genre: "Crime Thriller", rating: 8.1, topPick: false, color: "#18140a" },
+    { title: "Oldboy", director: "Park Chan-wook", year: 2003, genre: "Neo-noir Thriller", rating: 8.4, topPick: false, color: "#0a0a0f" },
+  ],
+  whimsical: [
+    { title: "Spirited Away", director: "Hayao Miyazaki", year: 2001, genre: "Animation Fantasy", rating: 8.6, topPick: true, color: "#0a1420" },
+    { title: "Paddington 2", director: "Paul King", year: 2017, genre: "Comedy Adventure", rating: 7.8, topPick: false, color: "#14100a" },
+    { title: "Pippi Longstocking", director: "Olle Hellbom", year: 1969, genre: "Family Comedy", rating: 7.2, topPick: false, color: "#141a0a" },
+  ],
+  reflective: [
+    { title: "2001: A Space Odyssey", director: "Stanley Kubrick", year: 1968, genre: "Sci-Fi Drama", rating: 8.3, topPick: true, color: "#050510" },
+    { title: "The Tree of Life", director: "Terrence Malick", year: 2011, genre: "Drama", rating: 6.8, topPick: false, color: "#181008" },
+    { title: "Lost in Translation", director: "Sofia Coppola", year: 2003, genre: "Drama", rating: 7.7, topPick: false, color: "#0a0814" },
+  ],
+};
+
+const MOOD_EMOJIS = { joyful:'🌟', melancholy:'🌧️', romantic:'🌹', tense:'⚡', whimsical:'✨', reflective:'🌙' };
+const MOOD_LABELS = { joyful:'Joyful', melancholy:'Melancholy', romantic:'Romantic', tense:'Tense', whimsical:'Whimsical', reflective:'Reflective' };
+
+let selectedMood = null;
+let selectedContext = null;
+
+function selectMood(mood, el) {
+  document.querySelectorAll('.mood-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedMood = mood;
+  updateResults();
+}
+
+function selectContext(ctx, el) {
+  document.querySelectorAll('.context-btn').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedContext = ctx;
+  updateResults();
+}
+
+function updateResults() {
+  if (!selectedMood || !selectedContext) return;
+
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('movie-results').style.display = 'block';
+
+  const badge = document.getElementById('mood-badge-label');
+  badge.textContent = MOOD_EMOJIS[selectedMood] + ' ' + MOOD_LABELS[selectedMood];
+
+  const movies = MOVIES[selectedMood] || [];
+  const grid = document.getElementById('movie-grid');
+  grid.innerHTML = movies.map((m, i) => `
+    <div class="movie-card">
+      <div class="movie-poster">
+        <div class="poster-placeholder" style="background:${gradientFor(m.color)};">🎞️</div>
+        ${m.topPick ? '<span class="top-pick-badge">Top pick</span>' : ''}
+        <button class="wish-btn" onclick="toggleWish(this)">♡</button>
+      </div>
+      <div class="movie-info">
+        <div class="movie-title-row">
+          <h4 class="movie-title">${m.title}</h4>
+          <div class="movie-rating">★ ${m.rating}</div>
+        </div>
+        <p class="movie-meta">${m.director}, ${m.year}</p>
+        <span class="movie-genre-tag">${m.genre}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function gradientFor(c) {
+  return `linear-gradient(160deg, ${c} 0%, #2a2020 100%)`;
+}
+
+function toggleWish(btn) {
+  btn.classList.toggle('active');
+  btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+  btn.style.color = btn.classList.contains('active') ? '#c44444' : '';
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

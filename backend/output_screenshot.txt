@@ -1,0 +1,77 @@
+[1/4] Loading datasets …
+[2/4] Training sentiment classifier …
+[3/4] Preprocessing movies …
+[4/4] Building content model …
+      Ready!
+
+
+═════════════════════════════════════════════════════════════════
+  MOOD-BASED MOVIE RECOMMENDATION SYSTEM — DEMO
+═════════════════════════════════════════════════════════════════
+
+  Available moods   : ['happy', 'sad', 'excited', 'scared', 'romantic', 'bored', 'relaxed', 'thoughtful', 'angry', 'anxious']
+  Social contexts   : ['alone', 'date', 'friends', 'family', 'colleagues']
+
+═════════════════════════════════════════════════════════════════
+  TEST: Happy mood, watching with friends
+═════════════════════════════════════════════════════════════════
+  Mood: happy  |  Social context: friends
+
+                Title                      Genres     Director  Rating  Sentiment(+ve)   Score
+0       Fantasia 2000      Animation Family Music  James Algar     7.0           0.995  0.7043
+1  The Sound of Music  Drama Family Music Romance  Robert Wise     7.4           0.995  0.6218
+2            Fantasia      Animation Family Music   David Hand     7.2           0.988  0.6052
+3            Deadpool     Action Adventure Comedy   Tim Miller     7.4           0.995  0.6003
+4       Pitch Perfect        Comedy Music Romance  Jason Moore     7.3           0.997  0.4860
+
+═════════════════════════════════════════════════════════════════
+  TEST: Excited mood, watching alone
+═════════════════════════════════════════════════════════════════
+  Mood: excited  |  Social context: alone
+
+                Title                                     Genres         Director  Rating  Sentiment(+ve)   Score
+0  Mad Max: Fury Road  Action Adventure Science Fiction Thriller    George Miller     7.2           0.995  0.8445
+1      Jurassic World  Action Adventure Science Fiction Thriller  Colin Trevorrow     6.5           0.500  0.7484
+2          Flatliners      Drama Horror Science Fiction Thriller  Joel Schumacher     6.3           0.995  0.6604
+3            Deadpool                    Action Adventure Comedy       Tim Miller     7.4           0.995  0.6102
+4          Iron Man 3           Action Adventure Science Fiction      Shane Black     6.8           0.500  0.5846
+
+═════════════════════════════════════════════════════════════════
+  TEST: Romantic mood, on a date
+═════════════════════════════════════════════════════════════════
+  Mood: romantic  |  Social context: date
+
+                    Title                      Genres           Director  Rating  Sentiment(+ve)   Score
+0  The Fault in Our Stars               Romance Drama         Josh Boone     7.6           0.995  0.6700
+1            The Notebook               Romance Drama    Nick Cassavetes     7.7           0.995  0.6646
+2  Lars and the Real Girl        Comedy Romance Drama    Craig Gillespie     7.1           0.995  0.5701
+3             Begin Again  Comedy Music Romance Drama        John Carney     7.3           0.500  0.5612
+4         Before Midnight               Romance Drama  Richard Linklater     7.4           0.500  0.5600
+
+═════════════════════════════════════════════════════════════════
+  TEST: Thoughtful mood, with colleagues
+═════════════════════════════════════════════════════════════════
+  Mood: thoughtful  |  Social context: colleagues
+
+                Title                                             Genres           Director  Rating  Sentiment(+ve)   Score
+0             Contact                      Drama Science Fiction Mystery    Robert Zemeckis     7.2           0.995  0.7248
+1        Interstellar                    Adventure Drama Science Fiction  Christopher Nolan     8.1           0.500  0.6451
+2  Mad Max: Fury Road          Action Adventure Science Fiction Thriller      George Miller     7.2           0.995  0.5736
+3           Inception  Action Thriller Science Fiction Mystery Adventure  Christopher Nolan     8.1           0.500  0.5710
+4             Gattaca           Thriller Science Fiction Mystery Romance      Andrew Niccol     7.5           0.500  0.5185
+
+═════════════════════════════════════════════════════════════════
+  TEST: Scared mood, watching with friends
+═════════════════════════════════════════════════════════════════
+  Mood: scared  |  Social context: friends
+
+                                 Title                                     Genres          Director  Rating  Sentiment(+ve)   Score
+0  The Curious Case of Benjamin Button     Fantasy Drama Thriller Mystery Romance     David Fincher     7.3           0.995  0.6376
+1                   Mad Max: Fury Road  Action Adventure Science Fiction Thriller     George Miller     7.2           0.995  0.6052
+2                                 Exam                           Thriller Mystery  Stuart Hazeldine     6.6           0.995  0.5914
+3                             Sinister                    Horror Thriller Mystery  Scott Derrickson     6.7           0.500  0.5865
+4                         Bubba Ho-tep     Comedy Horror Thriller Mystery Fantasy    Don Coscarelli     6.7           0.995  0.5660
+
+═════════════════════════════════════════════════════════════════
+  DEMO COMPLETE
+═════════════════════════════════════════════════════════════════
